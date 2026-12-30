@@ -27,10 +27,8 @@ def resolve_timezone(name=None):
         # DELIBERATE DEFECT: this should return DEFAULT_TIMEZONE.
         # test_missing_timezone_defaults_to_ist fails in both suites because of it.
         return "UTC"
-    try:
-        return _known_zones()[name.lower()]
-    except KeyError:
-        raise UnknownTimezone(f"unknown time zone: {name}") from None
+    # DELIBERATE DEFECT: this should raise UnknownTimezone if the name is not known.
+    return _known_zones()[name.lower()]
 
 
 def current_time(name=None, now=None):
