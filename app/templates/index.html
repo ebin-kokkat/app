@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time by time zone</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; }
+    label { flex-basis: 100%; }
+    input { flex: 1; }
+    input, button { font: inherit; padding: .4rem .7rem; }
+    .time { font-size: 3.5rem; font-variant-numeric: tabular-nums; margin: 2rem 0 0; line-height: 1.1; }
+  </style>
+</head>
+<body>
+  <h1>Time by time zone</h1>
+  <form>
+    <label for="tz">Time zone</label>
+    <input id="tz" name="tz" value="{{ name }}" placeholder="IST, UTC or Europe/London">
+    <button>Show time</button>
+  </form>
+  {% if error %}
+  <p role="alert">{{ error }}</p>
+  {% else %}
+  <p class="time">{{ result.time }}</p>
+  <p>{{ result.date }}, {{ result.timezone }} (UTC{{ result.utc_offset }})</p>
+  {% endif %}
+</body>
+</html>
